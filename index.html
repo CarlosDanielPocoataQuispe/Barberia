@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sesión</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      background-color: #1b3822;
+    }
+
+    .fondo-desenfocado {
+      position: fixed;
+      inset: -30px;
+      background-image: url('https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      filter: blur(22px) brightness(0.72) saturate(1.25);
+      z-index: 0;
+      animation: respiroFondo 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes respiroFondo {
+      0% {
+        transform: scale(1) translate(0, 0);
+      }
+      100% {
+        transform: scale(1.08) translate(-12px, -8px);
+      }
+    }
+
+    .particulas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .particula {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: rgba(182, 224, 152, 0.35);
+      border-radius: 50%;
+      box-shadow: 0 0 12px rgba(182, 224, 152, 0.6);
+      animation: flotarParticula 10s infinite ease-in-out;
+    }
+
+    .particula:nth-child(1) { top: 20%; left: 15%; animation-duration: 9s; }
+    .particula:nth-child(2) { top: 75%; left: 25%; animation-duration: 12s; animation-delay: 2s; }
+    .particula:nth-child(3) { top: 30%; left: 82%; animation-duration: 11s; animation-delay: 1s; }
+    .particula:nth-child(4) { top: 80%; left: 78%; animation-duration: 13s; animation-delay: 3s; }
+    .particula:nth-child(5) { top: 15%; left: 55%; animation-duration: 10s; animation-delay: 4s; }
+
+    @keyframes flotarParticula {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+        opacity: 0.25;
+      }
+      50% {
+        transform: translateY(-28px) scale(1.4);
+        opacity: 0.75;
+      }
+    }
+
+    .tarjeta-login {
+      position: relative;
+      z-index: 2;
+      width: 90%;
+      max-width: 860px;
+      height: 490px;
+      display: flex;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.42);
+      opacity: 0;
+      transform: translateY(35px) scale(0.96);
+      animation: entradaTarjeta 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transition: transform 0.25s ease-out, box-shadow 0.35s ease;
+    }
+
+    .tarjeta-login:hover {
+      box-shadow: 0 34px 75px rgba(0, 0, 0, 0.5);
+    }
+
+    @keyframes entradaTarjeta {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .panel-izquierdo {
+      width: 48%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #213627;
+    }
+
+    .imagen-hojas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.84) contrast(1.06);
+      transition: transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      animation: zoomSuaveHojas 18s ease-in-out infinite alternate;
+    }
+
+    .panel-izquierdo:hover .imagen-hojas {
+      transform: scale(1.08);
+    }
+
+    @keyframes zoomSuaveHojas {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.06); }
+    }
+
+    .capa-oscura {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, rgba(16, 36, 22, 0.35), rgba(16, 36, 22, 0.15));
+      pointer-events: none;
+    }
+
+    .contenedor-logo {
+      position: relative;
+      z-index: 2;
+      width: 155px;
+      height: 155px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: flotarLogo 4.5s ease-in-out infinite;
+    }
+
+    .contenedor-logo:hover {
+      transform: scale(1.12) rotate(6deg);
+    }
+
+    @keyframes flotarLogo {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .logo-svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.28));
+    }
+
+    .logo-svg path,
+    .logo-svg circle {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: dibujarLogo 1.8s ease-out 0.3s forwards;
+    }
+
+    @keyframes dibujarLogo {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    .panel-derecho {
+      width: 52%;
+      height: 100%;
+      background: linear-gradient(155deg, rgba(235, 245, 237, 0.92) 0%, rgba(226, 239, 229, 0.88) 100%);
+      backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 45px 52px;
+      position: relative;
+    }
+
+    .vista-formulario {
+      width: 100%;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .vista-oculta {
+      display: none;
+      opacity: 0;
+      transform: translateX(20px);
+    }
+
+    .titulo {
+      text-align: center;
+      font-size: 31px;
+      font-weight: 700;
+      color: #1f2922;
+      margin-bottom: 34px;
+      letter-spacing: -0.3px;
+      opacity: 0;
+      transform: translateY(15px);
+      animation: aparecerElemento 0.6s ease 0.25s forwards;
+    }
+
+    .grupo-input {
+      position: relative;
+      margin-bottom: 18px;
+      opacity: 0;
+      transform: translateY(15px);
+    }
+
+    .grupo-input:nth-of-type(1) {
+      animation: aparecerElemento 0.6s ease 0.4s forwards;
+    }
+
+    .grupo-input:nth-of-type(2) {
+      animation: aparecerElemento 0.6s ease 0.55s forwards;
+    }
+
+    @keyframes aparecerElemento {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .campo-texto {
+      width: 100%;
+      height: 46px;
+      background-color: #ffffff;
+      border: 1.5px solid transparent;
+      border-radius: 5px;
+      padding: 0 42px 0 44px;
+      font-size: 13.5px;
+      color: #2d3830;
+      box-shadow: 0 4px 12px rgba(28, 54, 34, 0.05);
+      outline: none;
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .campo-texto::placeholder {
+      color: #a6b0a8;
+      font-weight: 400;
+    }
+
+    .campo-texto:hover {
+      box-shadow: 0 6px 16px rgba(28, 54, 34, 0.09);
+      transform: translateY(-1px);
+    }
+
+    .campo-texto:focus {
+      border-color: #8ab348;
+      box-shadow: 0 8px 20px rgba(138, 179, 72, 0.22);
+      transform: translateY(-2px);
+    }
+
+    .icono-campo {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 17px;
+      height: 17px;
+      color: #9ba69e;
+      pointer-events: none;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .campo-texto:focus ~ .icono-campo {
+      color: #7ea63e;
+      transform: translateY(-50%) scale(1.12);
+    }
+
+    .boton-ojo {
+      position: absolute;
+      right: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #a6b0a8;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .boton-ojo:hover {
+      color: #6b8e32;
+      transform: translateY(-50%) scale(1.15);
+    }
+
+    .fila-acciones {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 26px;
+      opacity: 0;
+      transform: translateY(15px);
+      animation: aparecerElemento 0.6s ease 0.7s forwards;
+    }
+
+    .enlace-olvide {
+      font-size: 12.5px;
+      color: #626e65;
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    .enlace-olvide::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -3px;
+      width: 0%;
+      height: 1.5px;
+      background-color: #7da63d;
+      transition: width 0.3s ease;
+    }
+
+    .enlace-olvide:hover {
+      color: #2c3b30;
+    }
+
+    .enlace-olvide:hover::after {
+      width: 100%;
+    }
+
+    .boton-ingresar {
+      position: relative;
+      overflow: hidden;
+      width: 148px;
+      height: 44px;
+      border: none;
+      border-radius: 5px;
+      background: linear-gradient(135deg, #98bf54 0%, #83ab3e 100%);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(131, 171, 62, 0.35);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, background 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .boton-ingresar:hover {
+      transform: translateY(-2.5px);
+      box-shadow: 0 10px 22px rgba(131, 171, 62, 0.48);
+      background: linear-gradient(135deg, #a2c95d 0%, #8ab442 100%);
+    }
+
+    .boton-ingresar:active {
+      transform: translateY(1px) scale(0.97);
+    }
+
+    .onda-clic {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+      transform: scale(0);
+      animation: expandirOnda 0.6s linear;
+      pointer-events: none;
+    }
+
+    @keyframes expandirOnda {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+
+    .cargador {
+      width: 16px;
+      height: 16px;
+      border: 2.5px solid rgba(255, 255, 255, 0.4);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: girar 0.7s linear infinite;
+      display: none;
+    }
+
+    @keyframes girar {
+      to { transform: rotate(360deg); }
+    }
+
+    .sacudida {
+      animation: sacudirCampo 0.45s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    @keyframes sacudirCampo {
+      10%, 90% { transform: translateX(-3px); }
+      20%, 80% { transform: translateX(4px); }
+      30%, 50%, 70% { transform: translateX(-6px); }
+      40%, 60% { transform: translateX(6px); }
+    }
+
+    .error-borde {
+      border-color: #e05a5a !important;
+      box-shadow: 0 0 0 3px rgba(224, 90, 90, 0.16) !important;
+    }
+
+    .notificacion {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      background: rgba(255, 255, 255, 0.96);
+      color: #1f2b22;
+      padding: 14px 20px;
+      border-radius: 8px;
+      border-left: 4px solid #88b043;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      font-size: 13.5px;
+      font-weight: 500;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transform: translateX(130%);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .notificacion.visible {
+      transform: translateX(0);
+    }
+
+    .notificacion.error {
+      border-left-color: #d9534f;
+    }
+
+    .subtitulo-recuperar {
+      text-align: center;
+      font-size: 13px;
+      color: #5b695e;
+      margin-top: -22px;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 760px) {
+      .tarjeta-login {
+        flex-direction: column;
+        height: auto;
+        max-width: 420px;
+      }
+      .panel-izquierdo {
+        width: 100%;
+        height: 200px;
+      }
+      .panel-derecho {
+        width: 100%;
+        padding: 36px 28px;
+      }
+      .contenedor-logo {
+        width: 115px;
+        height: 115px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="fondo-desenfocado"></div>
+
+  <div class="particulas">
+    <span class="particula"></span>
+    <span class="particula"></span>
+    <span class="particula"></span>
+    <span class="particula"></span>
+    <span class="particula"></span>
+  </div>
+
+  <div class="notificacion" id="notificacion">
+    <span id="iconoNotificacion"></span>
+    <span id="textoNotificacion"></span>
+  </div>
+
+  <main class="tarjeta-login" id="tarjetaPrincipal">
+    <section class="panel-izquierdo">
+      <img 
+        class="imagen-hojas" 
+        src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1000&q=85" 
+        alt="Hojas verdes naturales"
+      >
+      <div class="capa-oscura"></div>
+
+      <div class="contenedor-logo" id="logoInteractivo" title="Haz clic para animar">
+        <svg class="logo-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="60" r="46" stroke="white" stroke-width="4.2"/>
+          <path d="M16 48 C42 36, 78 36, 104 48" stroke="white" stroke-width="4.2" stroke-linecap="round"/>
+          <path d="M24 35 C48 25, 72 25, 96 35" stroke="white" stroke-width="4" stroke-linecap="round"/>
+          <path d="M60 106 C60 72, 38 52, 16 56 C18 82, 36 102, 60 106 Z" stroke="white" stroke-width="4.2" stroke-linejoin="round"/>
+          <path d="M60 106 C60 72, 82 52, 104 56 C102 82, 84 102, 60 106 Z" stroke="white" stroke-width="4.2" stroke-linejoin="round"/>
+          <path d="M22 61 L56 96" stroke="white" stroke-width="3.6" stroke-linecap="round"/>
+          <path d="M35 58 L35 73" stroke="white" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M46 66 L46 84" stroke="white" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M24 73 L38 73" stroke="white" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M33 85 L49 85" stroke="white" stroke-width="3.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="panel-derecho">
+      <div class="vista-formulario" id="vistaLogin">
+        <h1 class="titulo">¡Bienvenido!</h1>
+
+        <form id="formularioLogin" novalidate>
+          <div class="grupo-input" id="grupoUsuario">
+            <input 
+              type="text" 
+              id="inputUsuario" 
+              class="campo-texto" 
+              placeholder="@usuario" 
+              autocomplete="username"
+            >
+            <svg class="icono-campo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </div>
+
+          <div class="grupo-input" id="grupoClave">
+            <input 
+              type="password" 
+              id="inputClave" 
+              class="campo-texto" 
+              placeholder="Contraseña" 
+              autocomplete="current-password"
+            >
+            <svg class="icono-campo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+
+            <button type="button" class="boton-ojo" id="alternarClave" title="Mostrar u ocultar contraseña">
+              <svg id="iconoOjo" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+
+          <div class="fila-acciones">
+            <a class="enlace-olvide" id="btnIrRecuperar">¿Olvidaste tu contraseña?</a>
+            <button type="submit" class="boton-ingresar" id="btnIngresar">
+              <span class="cargador" id="cargadorLogin"></span>
+              <span id="textoBtnIngresar">INGRESAR</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="vista-formulario vista-oculta" id="vistaRecuperar">
+        <h2 class="titulo" style="opacity:1; transform:none; animation:none;">Recuperar</h2>
+        <p class="subtitulo-recuperar">Ingresa tu usuario o correo electrónico y te enviaremos un enlace de acceso.</p>
+
+        <form id="formularioRecuperar" novalidate>
+          <div class="grupo-input" style="opacity:1; transform:none; animation:none;">
+            <input 
+              type="email" 
+              id="inputCorreoRecuperar" 
+              class="campo-texto" 
+              placeholder="correo@ejemplo.com"
+            >
+            <svg class="icono-campo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+          </div>
+
+          <div class="fila-acciones" style="opacity:1; transform:none; animation:none;">
+            <a class="enlace-olvide" id="btnVolverLogin">← Volver al inicio</a>
+            <button type="submit" class="boton-ingresar" id="btnEnviarRecuperar">
+              <span>ENVIAR</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const tarjeta = document.getElementById('tarjetaPrincipal');
+    const logo = document.getElementById('logoInteractivo');
+    const inputUsuario = document.getElementById('inputUsuario');
+    const inputClave = document.getElementById('inputClave');
+    const alternarClave = document.getElementById('alternarClave');
+    const iconoOjo = document.getElementById('iconoOjo');
+    const formularioLogin = document.getElementById('formularioLogin');
+    const btnIngresar = document.getElementById('btnIngresar');
+    const cargadorLogin = document.getElementById('cargadorLogin');
+    const textoBtnIngresar = document.getElementById('textoBtnIngresar');
+
+    const vistaLogin = document.getElementById('vistaLogin');
+    const vistaRecuperar = document.getElementById('vistaRecuperar');
+    const btnIrRecuperar = document.getElementById('btnIrRecuperar');
+    const btnVolverLogin = document.getElementById('btnVolverLogin');
+    const formularioRecuperar = document.getElementById('formularioRecuperar');
+    const inputCorreoRecuperar = document.getElementById('inputCorreoRecuperar');
+
+    const notificacion = document.getElementById('notificacion');
+    const textoNotificacion = document.getElementById('textoNotificacion');
+    const iconoNotificacion = document.getElementById('iconoNotificacion');
+    let temporizadorNotif;
+
+    function mostrarNotificacion(mensaje, esError = false) {
+      clearTimeout(temporizadorNotif);
+      textoNotificacion.textContent = mensaje;
+      iconoNotificacion.textContent = esError ? '⚠️' : '🌿';
+      notificacion.classList.toggle('error', esError);
+      notificacion.classList.add('visible');
+
+      temporizadorNotif = setTimeout(() => {
+        notificacion.classList.remove('visible');
+      }, 3600);
+    }
+
+    document.addEventListener('mousemove', (e) => {
+      if (window.innerWidth < 768) return;
+      const x = (window.innerWidth / 2 - e.pageX) / 55;
+      const y = (window.innerHeight / 2 - e.pageY) / 55;
+      tarjeta.style.transform = `perspective(1000px) rotateY(${-x}deg) rotateX(${y}deg)`;
+    });
+
+    document.addEventListener('mouseleave', () => {
+      tarjeta.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg)';
+    });
+
+    logo.addEventListener('click', () => {
+      const trazos = logo.querySelectorAll('path, circle');
+      trazos.forEach(trazo => {
+        trazo.style.animation = 'none';
+        trazo.offsetHeight;
+        trazo.style.animation = 'dibujarLogo 1.2s ease-out forwards';
+      });
+      mostrarNotificacion('Naturaleza y armonía activadas');
+    });
+
+    alternarClave.addEventListener('click', () => {
+      const esOculta = inputClave.type === 'password';
+      inputClave.type = esOculta ? 'text' : 'password';
+
+      if (esOculta) {
+        iconoOjo.innerHTML = `
+          <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+          <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+          <line x1="1" y1="1" x2="23" y2="23"></line>
+        `;
+      } else {
+        iconoOjo.innerHTML = `
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+          <circle cx="12" cy="12" r="3"></circle>
+        `;
+      }
+    });
+
+    document.querySelectorAll('.boton-ingresar').forEach(boton => {
+      boton.addEventListener('click', function (e) {
+        const rect = this.getBoundingClientRect();
+        const onda = document.createElement('span');
+        const diametro = Math.max(rect.width, rect.height);
+        onda.style.width = onda.style.height = `${diametro}px`;
+        onda.style.left = `${e.clientX - rect.left - diametro / 2}px`;
+        onda.style.top = `${e.clientY - rect.top - diametro / 2}px`;
+        onda.classList.add('onda-clic');
+        this.appendChild(onda);
+        setTimeout(() => onda.remove(), 600);
+      });
+    });
+
+    inputUsuario.addEventListener('input', () => inputUsuario.classList.remove('error-borde'));
+    inputClave.addEventListener('input', () => inputClave.classList.remove('error-borde'));
+
+    function aplicarSacudida(elemento) {
+      elemento.classList.remove('sacudida');
+      void elemento.offsetWidth;
+      elemento.classList.add('sacudida');
+    }
+
+    formularioLogin.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const usuario = inputUsuario.value.trim();
+      const clave = inputClave.value.trim();
+      let valido = true;
+
+      if (!usuario) {
+        inputUsuario.classList.add('error-borde');
+        aplicarSacudida(document.getElementById('grupoUsuario'));
+        valido = false;
+      }
+
+      if (!clave) {
+        inputClave.classList.add('error-borde');
+        aplicarSacudida(document.getElementById('grupoClave'));
+        valido = false;
+      }
+
+      if (!valido) {
+        mostrarNotificacion('Por favor, completa todos los campos', true);
+        return;
+      }
+
+      btnIngresar.disabled = true;
+      cargadorLogin.style.display = 'block';
+      textoBtnIngresar.textContent = 'VALIDANDO...';
+
+      setTimeout(() => {
+        btnIngresar.disabled = false;
+        cargadorLogin.style.display = 'none';
+        textoBtnIngresar.textContent = 'INGRESAR';
+        const nombreMostrar = usuario.startsWith('@') ? usuario : `@${usuario}`;
+        mostrarNotificacion(`¡Bienvenido de nuevo, ${nombreMostrar}!`);
+      }, 1300);
+    });
+
+    btnIrRecuperar.addEventListener('click', () => {
+      vistaLogin.style.opacity = '0';
+      vistaLogin.style.transform = 'translateX(-20px)';
+      setTimeout(() => {
+        vistaLogin.style.display = 'none';
+        vistaRecuperar.style.display = 'block';
+        requestAnimationFrame(() => {
+          vistaRecuperar.style.opacity = '1';
+          vistaRecuperar.style.transform = 'translateX(0)';
+        });
+      }, 280);
+    });
+
+    btnVolverLogin.addEventListener('click', () => {
+      vistaRecuperar.style.opacity = '0';
+      vistaRecuperar.style.transform = 'translateX(20px)';
+      setTimeout(() => {
+        vistaRecuperar.style.display = 'none';
+        vistaLogin.style.display = 'block';
+        requestAnimationFrame(() => {
+          vistaLogin.style.opacity = '1';
+          vistaLogin.style.transform = 'translateX(0)';
+        });
+      }, 280);
+    });
+
+    formularioRecuperar.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const correo = inputCorreoRecuperar.value.trim();
+      if (!correo || !correo.includes('@')) {
+        inputCorreoRecuperar.classList.add('error-borde');
+        aplicarSacudida(inputCorreoRecuperar);
+        mostrarNotificacion('Ingresa un correo electrónico válido', true);
+        return;
+      }
+      inputCorreoRecuperar.classList.remove('error-borde');
+      mostrarNotificacion(`Enlace de recuperación enviado a ${correo}`);
+      inputCorreoRecuperar.value = '';
+      btnVolverLogin.click();
+    });
+  </script>
+</body>
+</html>
