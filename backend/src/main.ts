@@ -5,6 +5,7 @@ import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import { existsSync } from 'fs';
 import { join } from 'path';
 import { AppModule } from './app.module.js';
 
@@ -17,21 +18,33 @@ async function bootstrap() {
   //req 6 valida los datos que llegan (los dto)
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
 
-  // el frontend de react corre en otro puerto, por eso se habilita cors
   app.enableCors({ origin: process.env.FRONTEND_URL ? process.env.FRONTEND_URL.split(',') : true });
 
-  // las fotos subidas se ven en /uploads/nombre.jpg
-  app.useStaticAssets(join(process.cwd(), 'uploads'), { prefix: '/uploads/' });
+  //req 3 fotos guardadas en la carpeta uploads (solo en tu computadora, en linea van a supabase storage)
+  try {
+    const carpeta = join(process.cwd(), 'uploads');
+    if (existsSync(carpeta)) app.useStaticAssets(carpeta, { prefix: '/uploads/' });
+  } catch (error) {
+    console.error('req 3 no se pudo servir la carpeta uploads', error);
+  }
 
   //req 15 swagger
-  const configuracion = new DocumentBuilder()
-    .setTitle('API de la barberia')
-    .setDescription('Sistema de gestion de barberia (nestjs + typeorm + postgresql)')
-    .setVersion('1.0')
-    .addBearerAuth()
-    .build();
-  SwaggerModule.setup('docs', app, SwaggerModule.createDocument(app, configuracion));
+  try {
+    const configuracion = new DocumentBuilder()
+      .setTitle('API de la barberia')
+      .setDescription('Sistema de gestion de barberia (nestjs + typeorm + postgresql)')
+      .setVersion('1.0')
+      .addBearerAuth()
+      .build();
+    SwaggerModule.setup('docs', app, SwaggerModule.createDocument(app, configuracion));
+  } catch (error) {
+    console.error('req 15 no se pudo preparar swagger', error);
+  }
 
   await app.listen(process.env.PORT ?? 3001);
 }
-await bootstrap();
+
+bootstrap().catch((error) => {
+  console.error('req 5 el backend no pudo arrancar', error);
+  process.exit(1);
+});
