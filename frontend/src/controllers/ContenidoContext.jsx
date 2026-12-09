@@ -26,7 +26,7 @@ export function ContenidoProvider({ children }) {
     return (
       <div style={{ padding: "3rem", textAlign: "center", color: "#f4f1ea" }}>
         <h2>No se pudo conectar con el servidor</h2>
-        <p>Enciende el backend (npm run start:dev) y la base de datos en XAMPP, luego recarga la página.</p>
+        <p>El sistema no responde en este momento. Espera unos segundos y pulsa Reintentar.</p>
         <button className="btn primario" onClick={recargar}>
           Reintentar
         </button>
