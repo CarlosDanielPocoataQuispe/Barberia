@@ -1,0 +1,10 @@
+//req 7 modulo de reportes
+import { Module } from '@nestjs/common';
+import { ReportesService } from './reportes.service.js';
+import { ReportesController } from './reportes.controller.js';
+
+@Module({
+  controllers: [ReportesController],
+  providers: [ReportesService],
+})
+export class ReportesModule {}

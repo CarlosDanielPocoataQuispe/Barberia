@@ -1,0 +1,37 @@
+/* req 14 colores, tipografias (solo 3 fuentes) y medidas. empieza modificando este archivo */
+:root {
+  /* colores */
+  --color-fondo: #0a0a0c;
+  --color-superficie: #121216;
+  --color-superficie-2: #1a1a20;
+  --color-borde: rgba(212, 175, 55, 0.18);
+  --color-borde-fuerte: rgba(212, 175, 55, 0.55);
+  --color-texto: #f4f1ea;
+  --color-texto-suave: #a39e92;
+
+  /* dorado (acento principal) */
+  --color-acento: #d4af37;
+  --color-acento-hover: #f3ce5b;
+  --color-bronce: #9c7a3c;
+  --color-acento-texto: #14110a; /* texto sobre botones dorados */
+  --degradado-dorado: linear-gradient(135deg, #f3ce5b 0%, #d4af37 45%, #9c7a3c 100%);
+
+  /* estados */
+  --color-ok: #5fb98a;
+  --color-alerta: #e0a74a;
+  --color-error: #e06a5f;
+
+  /* tipografias: solo estas 3 */
+  --fuente-titulo: "Oswald", "Arial Narrow", sans-serif; /* titulos, numeros, botones */
+  --fuente-texto: "Montserrat", system-ui, -apple-system, sans-serif; /* parrafos y etiquetas */
+  --fuente-acento: "Playfair Display", Georgia, serif; /* citas y palabras destacadas */
+  --fuente-etiqueta: var(--fuente-texto);
+
+  /* medidas */
+  --radio: 0px;
+  --ancho-max: 1280px;
+  --alto-header: 84px;
+  --sombra: 0 25px 50px rgba(0, 0, 0, 0.55);
+  --sombra-suave: 0 10px 25px rgba(0, 0, 0, 0.4);
+  --transicion: 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}

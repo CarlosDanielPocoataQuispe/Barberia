@@ -1,0 +1,2242 @@
+{
+  "info": {
+    "name": "Barberia API (proyectoTyoeORM)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Primero ejecuta 1 Captcha y luego un Login. Con CAPTCHA_PRUEBAS=si el texto PRUEBA siempre sirve (variable captcha_texto)."
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "url",
+      "value": "http://localhost:3001"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "captcha_id",
+      "value": ""
+    },
+    {
+      "key": "captcha_texto",
+      "value": "PRUEBA"
+    }
+  ],
+  "item": [
+    {
+      "name": "0 Raiz",
+      "item": [
+        {
+          "name": "Backend encendido",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/",
+              "host": [
+                "{{url}}"
+              ],
+              "path": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "1 Auth (req 10, 11, 12)",
+      "item": [
+        {
+          "name": "1 Captcha (guarda captcha_id)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/auth/captcha",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "auth",
+                "captcha"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"captcha_id\", pm.response.json().id);",
+                  "console.log(\"copia el valor de imagen en el navegador para ver las letras\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2a Login dueno",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/auth/login",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"correo\": \"carlos@carlitosbarberia.bo\",\n  \"contrasena\": \"Carlos#2026\",\n  \"captcha_id\": \"{{captcha_id}}\",\n  \"captcha_texto\": \"{{captcha_texto}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"login ok\", function () { pm.response.to.have.status(201); });",
+                  "pm.collectionVariables.set(\"token\", pm.response.json().token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2b Login cliente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/auth/login",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"correo\": \"cliente@demo.bo\",\n  \"contrasena\": \"Cliente#2026\",\n  \"captcha_id\": \"{{captcha_id}}\",\n  \"captcha_texto\": \"{{captcha_texto}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"login ok\", function () { pm.response.to.have.status(201); });",
+                  "pm.collectionVariables.set(\"token\", pm.response.json().token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2c Login programador",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/auth/login",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"correo\": \"programador@sgb.bo\",\n  \"contrasena\": \"Prog#2026x\",\n  \"captcha_id\": \"{{captcha_id}}\",\n  \"captcha_texto\": \"{{captcha_texto}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"login ok\", function () { pm.response.to.have.status(201); });",
+                  "pm.collectionVariables.set(\"token\", pm.response.json().token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Registro de cliente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/auth/registro",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "auth",
+                "registro"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Ana Prueba\",\n  \"celular\": \"71112222\",\n  \"correo\": \"ana@test.bo\",\n  \"contrasena\": \"Ana#2026x\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"login ok\", function () { pm.response.to.have.status(201); });",
+                  "pm.collectionVariables.set(\"token\", pm.response.json().token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Recuperar contrasena (devuelve codigo en pruebas)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/auth/recuperar",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "auth",
+                "recuperar"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"correo\": \"cliente@demo.bo\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Restablecer contrasena",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/auth/restablecer",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "auth",
+                "restablecer"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"correo\": \"cliente@demo.bo\",\n  \"codigo\": \"123456\",\n  \"contrasena\": \"Cliente#2026\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Quien soy",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/auth/yo",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "auth",
+                "yo"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cambiar contrasena",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/auth/contrasena",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "auth",
+                "contrasena"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"actual\": \"Cliente#2026\",\n  \"nueva\": \"Cliente#2026\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Salir (log de salida)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/auth/salir",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "auth",
+                "salir"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 Contenido y archivos",
+      "item": [
+        {
+          "name": "Contenido publico",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/contenido",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "contenido"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Contenido editable (dueno)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/contenido/editable",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "contenido",
+                "editable"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Editar contenido (dueno)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/contenido",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "contenido"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"hero_resaltado\": \"afinar detalles\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Subir foto (dueno, form-data campo archivo)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/archivos",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "archivos"
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "archivo",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 Categorias",
+      "item": [
+        {
+          "name": "Publicas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/categorias",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "categorias"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Todas (dueno)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/categorias/todas",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "categorias",
+                "todas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Crear",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/categorias",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "categorias"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Tratamientos\",\n  \"descripcion\": \"Cuidado del cabello\",\n  \"orden\": 4,\n  \"visible\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Editar",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/categorias/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "categorias",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descripcion\": \"Nueva descripcion\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Eliminar (logico)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/categorias/4",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "categorias",
+                "4"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4 Servicios",
+      "item": [
+        {
+          "name": "Publicos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/servicios",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "servicios"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Todos (dueno)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/servicios/todos",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "servicios",
+                "todos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Crear",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/servicios",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "servicios"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categoria_id\": 1,\n  \"nombre\": \"Corte de prueba\",\n  \"descripcion\": \"Prueba\",\n  \"precio\": 25,\n  \"duracion_min\": 30,\n  \"destacado\": 0,\n  \"visible\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Editar",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/servicios/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "servicios",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"precio\": 22\n}"
+            }
+          }
+        },
+        {
+          "name": "Eliminar (logico)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/servicios/11",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "servicios",
+                "11"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5 Horarios",
+      "item": [
+        {
+          "name": "Horario por dia",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/horarios",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "horarios"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Estado del local (abierto o cerrado)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/horarios/estado",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "horarios",
+                "estado"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Horas disponibles",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/horarios/disponibles?fecha=2026-12-01",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "horarios",
+                "disponibles"
+              ],
+              "query": [
+                {
+                  "key": "fecha",
+                  "value": "2026-12-01"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Guardar horario (dueno)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/horarios",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "horarios"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dias\": [\n    {\n      \"dia_semana\": 0,\n      \"atiende\": 0,\n      \"abre\": \"09:00\",\n      \"cierra\": \"19:00\"\n    },\n    {\n      \"dia_semana\": 1,\n      \"atiende\": 1,\n      \"abre\": \"09:00\",\n      \"cierra\": \"19:00\"\n    },\n    {\n      \"dia_semana\": 2,\n      \"atiende\": 1,\n      \"abre\": \"09:00\",\n      \"cierra\": \"19:00\"\n    },\n    {\n      \"dia_semana\": 3,\n      \"atiende\": 1,\n      \"abre\": \"09:00\",\n      \"cierra\": \"19:00\"\n    },\n    {\n      \"dia_semana\": 4,\n      \"atiende\": 1,\n      \"abre\": \"09:00\",\n      \"cierra\": \"19:00\"\n    },\n    {\n      \"dia_semana\": 5,\n      \"atiende\": 1,\n      \"abre\": \"09:00\",\n      \"cierra\": \"19:00\"\n    },\n    {\n      \"dia_semana\": 6,\n      \"atiende\": 1,\n      \"abre\": \"09:00\",\n      \"cierra\": \"19:00\"\n    }\n  ],\n  \"intervalo_min\": 30\n}"
+            }
+          }
+        },
+        {
+          "name": "Bloqueos (dueno)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/horarios/bloqueos",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "horarios",
+                "bloqueos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Crear bloqueo (dueno)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/horarios/bloqueos",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "horarios",
+                "bloqueos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fecha\": \"2026-12-25\",\n  \"motivo\": \"Navidad\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Quitar bloqueo (dueno)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/horarios/bloqueos/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "horarios",
+                "bloqueos",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6 Reservas (req 3)",
+      "item": [
+        {
+          "name": "Crear reserva (cliente)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/reservas",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "reservas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"servicio_id\": 3,\n  \"fecha\": \"2026-12-02\",\n  \"hora\": \"11:00\",\n  \"nota\": \"fade bajo\",\n  \"promocion_id\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Mis reservas (cliente)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/reservas/mias",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "reservas",
+                "mias"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Editar mi reserva (cliente)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/reservas/8/editar",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "reservas",
+                "8",
+                "editar"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fecha\": \"2026-12-03\",\n  \"hora\": \"10:00\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Confirmar que me atendieron (cliente)",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/reservas/7/confirmar-atencion",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "reservas",
+                "7",
+                "confirmar-atencion"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cancelar (cliente o dueno)",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/reservas/8/cancelar",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "reservas",
+                "8",
+                "cancelar"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar (dueno)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/reservas?periodo=proximas&estado=",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "reservas"
+              ],
+              "query": [
+                {
+                  "key": "periodo",
+                  "value": "proximas"
+                },
+                {
+                  "key": "estado",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Atencion presencial (dueno, cliente sin internet)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/reservas/presencial",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "reservas",
+                "presencial"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Pedro Presencial\",\n  \"celular\": \"79999999\",\n  \"servicio_id\": 2,\n  \"modo\": \"ahora\",\n  \"metodo\": \"efectivo\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Agendar por telefono (dueno)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/reservas/presencial",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "reservas",
+                "presencial"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cliente_id\": 2,\n  \"servicio_id\": 1,\n  \"modo\": \"agendar\",\n  \"fecha\": \"2026-12-02\",\n  \"hora\": \"15:00\",\n  \"origen\": \"telefono\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Cambiar estado (dueno)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/reservas/8/estado",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "reservas",
+                "8",
+                "estado"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"confirmada\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Eliminar (logico, dueno)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/reservas/8",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "reservas",
+                "8"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7 Pagos y caja",
+      "item": [
+        {
+          "name": "Avisar pago (cliente)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/pagos",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "pagos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reserva_id\": 8,\n  \"metodo\": \"qr\",\n  \"referencia\": \"op-5001\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Cobrar (dueno)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/pagos/cobrar",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "pagos",
+                "cobrar"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reserva_id\": 8,\n  \"metodo\": \"efectivo\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Pagos pendientes (dueno)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/pagos/pendientes",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "pagos",
+                "pendientes"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Verificar pago (dueno)",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/pagos/7/verificar",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "pagos",
+                "7",
+                "verificar"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Rechazar pago (dueno)",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/pagos/7/rechazar",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "pagos",
+                "7",
+                "rechazar"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Caja del dia (dueno)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/pagos/caja",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "pagos",
+                "caja"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cerrar caja (dueno)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/pagos/caja/cerrar",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "pagos",
+                "caja",
+                "cerrar"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fecha\": \"2026-12-01\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Cierres (dueno)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/pagos/caja/cierres",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "pagos",
+                "caja",
+                "cierres"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "8 Promociones",
+      "item": [
+        {
+          "name": "Vigentes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/promociones",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "promociones"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Todas (dueno)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/promociones/todas",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "promociones",
+                "todas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Una",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/promociones/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "promociones",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Crear (dueno)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/promociones",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "promociones"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ocasion\": \"Dia del Hombre\",\n  \"titulo\": \"Promo dia del hombre\",\n  \"descripcion\": \"Corte fade con descuento\",\n  \"servicio_id\": 3,\n  \"precio_promo\": 25,\n  \"stock\": 10,\n  \"fecha_inicio\": \"2026-12-01\",\n  \"fecha_fin\": \"2026-12-31\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Editar (dueno)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/promociones/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "promociones",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stock\": 30\n}"
+            }
+          }
+        },
+        {
+          "name": "Pausar o activar (dueno)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/promociones/1/pausar",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "promociones",
+                "1",
+                "pausar"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"activa\": 0\n}"
+            }
+          }
+        },
+        {
+          "name": "Eliminar (logico, dueno)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/promociones/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "promociones",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "9 Comentarios",
+      "item": [
+        {
+          "name": "Publicos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/comentarios",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "comentarios"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Todos (dueno)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/comentarios/todos",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "comentarios",
+                "todos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Comentar (cliente)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/comentarios",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "comentarios"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"texto\": \"Excelente atencion y buen precio\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Mostrar u ocultar (dueno)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/comentarios/4/visible",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "comentarios",
+                "4",
+                "visible"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"visible\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Eliminar (logico, dueno)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/comentarios/4",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "comentarios",
+                "4"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 Galeria",
+      "item": [
+        {
+          "name": "Publica",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/galeria",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "galeria"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Todas (dueno)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/galeria/todas",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "galeria",
+                "todas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Agregar (dueno)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/galeria",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "galeria"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Foto nueva\",\n  \"imagen\": \"/uploads/corte-fade.jpg\",\n  \"orden\": 8,\n  \"visible\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Editar (dueno)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/galeria/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "galeria",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Nuevo titulo\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Eliminar (logico, dueno)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/galeria/8",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "galeria",
+                "8"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 Clientes (dueno)",
+      "item": [
+        {
+          "name": "Buscar",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/clientes?q=7654",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "clientes"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "7654"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Crear cliente sin internet",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/clientes",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "clientes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Juan Perez\",\n  \"celular\": \"78888888\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Editar",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/clientes/2",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "clientes",
+                "2"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Luis Mamani\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Historial",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/clientes/2/historial",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "clientes",
+                "2",
+                "historial"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 Fidelidad (req 3)",
+      "item": [
+        {
+          "name": "Reglas publicas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/fidelidad/reglas",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "fidelidad",
+                "reglas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Mi resumen (cliente)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/fidelidad/mi-resumen",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "fidelidad",
+                "mi-resumen"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Aviso al iniciar sesion (cliente)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/fidelidad/aviso",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "fidelidad",
+                "aviso"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Solicitar canje (cliente)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/fidelidad/canjes",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "fidelidad",
+                "canjes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"servicio_id\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Cancelar canje (cliente)",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/fidelidad/canjes/1/cancelar",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "fidelidad",
+                "canjes",
+                "1",
+                "cancelar"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Resumen de un cliente (dueno)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/fidelidad/clientes/2/resumen",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "fidelidad",
+                "clientes",
+                "2",
+                "resumen"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Canje por un cliente (dueno)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/fidelidad/clientes/2/canjes",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "fidelidad",
+                "clientes",
+                "2",
+                "canjes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"servicio_id\": 2\n}"
+            }
+          }
+        },
+        {
+          "name": "Canjes (dueno)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/fidelidad/canjes?estado=solicitado",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "fidelidad",
+                "canjes"
+              ],
+              "query": [
+                {
+                  "key": "estado",
+                  "value": "solicitado"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Aprobar canje (dueno)",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/fidelidad/canjes/1/aprobar",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "fidelidad",
+                "canjes",
+                "1",
+                "aprobar"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Rechazar canje (dueno)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/fidelidad/canjes/1/rechazar",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "fidelidad",
+                "canjes",
+                "1",
+                "rechazar"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nota\": \"motivo\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Ajustar visitas (dueno)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/fidelidad/ajustes",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "fidelidad",
+                "ajustes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cliente_id\": 2,\n  \"visitas\": 5,\n  \"motivo\": \"tarjeta de papel\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Guardar reglas (dueno)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/fidelidad/reglas",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "fidelidad",
+                "reglas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"activo\": 1,\n  \"titulo\": \"Tarjeta de fidelidad\",\n  \"visitas_por_premio\": 5,\n  \"criterio\": \"mas_comun\",\n  \"vigencia_meses\": 6,\n  \"maximo_acumulado\": 3,\n  \"confirmar_dias\": 3\n}"
+            }
+          }
+        },
+        {
+          "name": "Textos de reglas (dueno)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/fidelidad/textos/todos",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "fidelidad",
+                "textos",
+                "todos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Agregar texto (dueno)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/fidelidad/textos",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "fidelidad",
+                "textos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"texto\": \"Regla nueva de ejemplo\",\n  \"orden\": 8\n}"
+            }
+          }
+        },
+        {
+          "name": "Editar texto (dueno)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/fidelidad/textos/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "fidelidad",
+                "textos",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"texto\": \"Texto editado de la regla\",\n  \"orden\": 1,\n  \"visible\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Quitar texto (dueno)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/fidelidad/textos/8",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "fidelidad",
+                "textos",
+                "8"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 Reportes (req 7 y 8)",
+      "item": [
+        {
+          "name": "Estadisticas para el grafico (dueno)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/reportes/estadisticas",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "reportes",
+                "estadisticas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PDF (dueno)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/reportes/ingresos/pdf?desde=&hasta=",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "reportes",
+                "ingresos",
+                "pdf"
+              ],
+              "query": [
+                {
+                  "key": "desde",
+                  "value": ""
+                },
+                {
+                  "key": "hasta",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "CSV (dueno)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/reportes/ingresos/csv?desde=&hasta=",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "reportes",
+                "ingresos",
+                "csv"
+              ],
+              "query": [
+                {
+                  "key": "desde",
+                  "value": ""
+                },
+                {
+                  "key": "hasta",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "14 Programador",
+      "item": [
+        {
+          "name": "Usuarios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/usuarios",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Crear usuario del personal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/usuarios",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Otro Dueno\",\n  \"celular\": \"70000001\",\n  \"correo\": \"otro@sgb.bo\",\n  \"contrasena\": \"Otro#2026x\",\n  \"rol\": \"dueno\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Activar o desactivar",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/usuarios/3/estado",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "usuarios",
+                "3",
+                "estado"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"activo\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Contrasena temporal",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/usuarios/3/restablecer",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "usuarios",
+                "3",
+                "restablecer"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Bitacora (req 13)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/bitacora",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "bitacora"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Estado del sistema",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/sistema/estado",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "sistema",
+                "estado"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Respaldo json",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/sistema/respaldo",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "sistema",
+                "respaldo"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

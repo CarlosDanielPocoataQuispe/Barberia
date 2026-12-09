@@ -1,0 +1,7 @@
+node_modules
+dist
+.env
+*.log
+.vercel
+backend/uploads/*
+!backend/uploads/.gitkeep

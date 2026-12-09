@@ -1,0 +1,380 @@
+/* req 14 botones, formularios, tarjetas y tablas basicas */
+/* base · reinicio, tipografia, botones y formularios */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark; /* calendarios y listas del navegador en oscuro */
+}
+body {
+  margin: 0;
+  background-color: var(--color-fondo);
+  background-image:
+    radial-gradient(ellipse 70% 40% at 100% 0%, rgba(212, 175, 55, 0.07), transparent 65%),
+    radial-gradient(ellipse 50% 35% at 0% 100%, rgba(212, 175, 55, 0.04), transparent 60%);
+  background-attachment: fixed;
+  color: var(--color-texto);
+  font-family: var(--fuente-texto);
+  font-size: 16.5px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body.sin-scroll {
+  overflow: hidden;
+}
+/* botones, campos y codigo usan la misma fuente del sitio (no la del navegador) */
+button,
+input,
+select,
+textarea,
+code {
+  font-family: inherit;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+a {
+  color: var(--color-acento);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+a:hover {
+  color: var(--color-acento-hover);
+}
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--fuente-titulo);
+  line-height: 1.08;
+  margin: 0 0 0.55em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-texto);
+}
+h1 em,
+h2 em {
+  font-family: var(--fuente-acento);
+  font-style: italic;
+  font-weight: 600;
+  text-transform: none;
+  color: var(--color-acento);
+}
+h1 {
+  font-size: clamp(2.6rem, 6vw, 5rem);
+  font-weight: 700;
+}
+h2 {
+  font-size: clamp(2rem, 4.2vw, 3.2rem);
+  font-weight: 600;
+}
+h3 {
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+p {
+  margin: 0 0 1.1em;
+  color: var(--color-texto-suave);
+}
+
+.contenedor {
+  width: min(100% - 2.8rem, var(--ancho-max));
+  margin-inline: auto;
+  position: relative;
+  z-index: 2;
+}
+.seccion {
+  padding: clamp(4.5rem, 9vw, 7.5rem) 0;
+  position: relative;
+}
+.seccion.alt {
+  background: var(--color-superficie);
+  border-top: 1px solid var(--color-borde);
+  border-bottom: 1px solid var(--color-borde);
+}
+.centrado {
+  text-align: center;
+}
+
+/* etiqueta editorial */
+.etiqueta {
+  font-family: var(--fuente-etiqueta);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--color-acento);
+  display: inline-block;
+  margin-bottom: 1.2rem;
+}
+
+/* titulo de seccion */
+.titulo-seccion {
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  max-width: 780px;
+}
+.titulo-seccion.centrado {
+  margin-inline: auto;
+  text-align: center;
+}
+.titulo-seccion.centrado .etiqueta {
+  justify-content: center;
+}
+.titulo-seccion p {
+  max-width: 60ch;
+  font-size: 1.06rem;
+  margin-top: 1.2rem;
+}
+
+/* botones rectangulares con esquina cortada */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  font-family: var(--fuente-etiqueta);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.76rem;
+  font-weight: 500;
+  padding: 1rem 2.1rem;
+  border-radius: 0;
+  border: 1px solid var(--color-acento);
+  background: transparent;
+  color: var(--color-acento);
+  transition: var(--transicion);
+  position: relative;
+}
+.btn:hover {
+  background: var(--color-acento);
+  color: var(--color-acento-texto);
+  border-color: var(--color-acento);
+}
+/* solo los botones llenos tienen la esquina cortada (los de borde quedan rectos) */
+.btn.primario {
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+.btn.primario {
+  background: var(--color-acento);
+  color: var(--color-acento-texto);
+  border-color: var(--color-acento);
+}
+.btn.primario:hover {
+  background: var(--color-acento-hover);
+  border-color: var(--color-acento-hover);
+}
+.btn.peligro {
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+.btn.peligro:hover {
+  background: var(--color-error);
+  color: #fff;
+}
+.btn.chico {
+  padding: 0.65rem 1.2rem;
+  font-size: 0.7rem;
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.fila-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+/* formularios */
+.campo {
+  margin-bottom: 1.15rem;
+}
+.campo label {
+  display: block;
+  font-family: var(--fuente-etiqueta);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  color: var(--color-texto);
+  font-weight: 500;
+}
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: 0;
+  font: inherit;
+  color: var(--color-texto);
+  background: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  transition: var(--transicion);
+}
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: none;
+  border-color: var(--color-acento);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.22);
+}
+.campo textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+.campo .error,
+.error-texto {
+  color: var(--color-error);
+  font-size: 0.8rem;
+  margin-top: 0.4rem;
+}
+.aviso {
+  padding: 0.95rem 1.15rem;
+  border-radius: 0;
+  font-size: 0.9rem;
+  margin-bottom: 1.15rem;
+  border: 1px solid var(--color-borde);
+  border-left: 3px solid var(--color-texto-suave);
+  background: var(--color-superficie);
+  color: var(--color-texto);
+}
+.aviso.error {
+  border-color: rgba(224, 106, 95, 0.4);
+  border-left-color: var(--color-error);
+  background: rgba(224, 106, 95, 0.1);
+  color: #f0a39b;
+}
+.aviso.ok {
+  border-color: rgba(95, 185, 138, 0.4);
+  border-left-color: var(--color-ok);
+  background: rgba(95, 185, 138, 0.1);
+  color: #8fd6b0;
+}
+.aviso.info {
+  border-color: rgba(212, 175, 55, 0.35);
+  border-left-color: var(--color-acento);
+  background: rgba(212, 175, 55, 0.08);
+}
+
+.tarjeta {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: 1.9rem;
+  transition: var(--transicion);
+}
+.tarjeta:hover {
+  border-color: var(--color-borde-fuerte);
+}
+.insignia {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.7rem;
+  border-radius: 0;
+  font-size: 0.68rem;
+  font-weight: 500;
+  font-family: var(--fuente-etiqueta);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 1px solid currentColor;
+  background: transparent;
+}
+.insignia.pendiente {
+  color: var(--color-alerta);
+}
+.insignia.confirmada {
+  color: var(--color-acento);
+}
+.insignia.atendida {
+  color: var(--color-ok);
+}
+.insignia.cancelada {
+  color: var(--color-error);
+}
+/* ---------- foco visible (teclado) y animaciones reducidas ---------- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-acento-hover);
+  outline-offset: 2px;
+}
+/* los botones tienen esquina cortada (clip-path), el foco se dibuja por dentro */
+.btn:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 3px var(--color-acento-hover);
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* titulos grandes de las paginas internas (el h1 base es muy grande) */
+.titulo-seccion h1,
+.barbero-grid h1 {
+  font-size: clamp(2.4rem, 5vw, 4rem);
+}
+.panel-titulo {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  margin-bottom: 1.2rem;
+}
+
+/* punto de estado: verde = abierto / activo, rojo = cerrado / sin conectar */
+.punto-estado {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 0.45rem;
+  background: var(--color-error);
+}
+.punto-estado.abierto {
+  background: var(--color-ok);
+  box-shadow: 0 0 0 4px rgba(95, 185, 138, 0.25);
+}
+
+/* iconos svg: se pintan con el color del texto o de la clase */
+.icono {
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icono-btn {
+  width: 16px;
+  height: 16px;
+  margin-right: 0.35rem;
+}
+
+/* subir imagen y lista de reglas */
+.subir-vista {
+  max-width: 160px;
+  max-height: 110px;
+  object-fit: cover;
+  margin-bottom: 0.6rem;
+  border: 1px solid var(--color-borde);
+}
+.lista-reglas {
+  padding-left: 1.2rem;
+  color: var(--color-texto-suave);
+}
+.lista-reglas li {
+  margin-bottom: 0.5rem;
+}

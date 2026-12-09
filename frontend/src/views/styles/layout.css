@@ -1,0 +1,382 @@
+/* req 2 y req 14 barra superior, menu, cajon para celular, footer y botones flotantes */
+
+/* --- barra superior con el estado del local --- */
+.barra-aviso {
+  background: #000;
+  color: var(--color-texto-suave);
+  text-align: center;
+  padding: 0.55rem 1rem;
+  font-family: var(--fuente-etiqueta);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--color-borde);
+}
+.barra-aviso b {
+  color: var(--color-acento);
+  font-weight: 600;
+}
+
+/* --- header de vidrio oscuro (se hace mas bajo al bajar la pagina) --- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--alto-header);
+  background: rgba(10, 10, 12, 0.8);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--color-borde);
+  transition:
+    height 0.4s ease,
+    background 0.4s ease;
+}
+.con-scroll .header {
+  height: 66px;
+  background: rgba(5, 5, 7, 0.96);
+}
+.header .contenedor {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--color-texto);
+}
+.marca img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--color-acento);
+}
+.marca span {
+  white-space: nowrap;
+  font-family: var(--fuente-titulo);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.marca span b {
+  color: var(--color-acento);
+  font-weight: 600;
+}
+.marca small {
+  display: block;
+  font-family: var(--fuente-etiqueta);
+  letter-spacing: 0.24em;
+  font-size: 0.55rem;
+  color: var(--color-texto-suave);
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+}
+.nav a {
+  white-space: nowrap;
+  font-family: var(--fuente-etiqueta);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--color-texto-suave);
+  padding: 0.55rem 0.45rem;
+  transition: var(--transicion);
+  position: relative;
+}
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0.45rem;
+  right: 0.45rem;
+  bottom: 0.2rem;
+  height: 2px;
+  background: var(--color-acento);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transicion);
+}
+.nav a:hover {
+  color: var(--color-texto);
+}
+.nav a:hover::after,
+.nav a.activo::after {
+  transform: scaleX(1);
+}
+.nav a.activo {
+  color: var(--color-acento);
+}
+
+.acciones-header {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.usuario-chip {
+  font-family: var(--fuente-etiqueta);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-acento);
+  white-space: nowrap;
+}
+
+/* boton hamburguesa (solo se ve en pantallas angostas) */
+.hamburguesa {
+  display: none;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 1px solid var(--color-borde);
+  cursor: pointer;
+  position: relative;
+  transition: var(--transicion);
+}
+.hamburguesa:hover {
+  border-color: var(--color-acento);
+}
+.hamburguesa span,
+.hamburguesa::before,
+.hamburguesa::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  height: 2px;
+  background: var(--color-acento);
+  transition: var(--transicion);
+}
+.hamburguesa::before {
+  top: 15px;
+}
+.hamburguesa span {
+  top: 21px;
+}
+.hamburguesa::after {
+  top: 27px;
+}
+.hamburguesa.abierta::before {
+  top: 21px;
+  transform: rotate(45deg);
+}
+.hamburguesa.abierta span {
+  opacity: 0;
+}
+.hamburguesa.abierta::after {
+  top: 21px;
+  transform: rotate(-45deg);
+}
+
+/* --- cajon lateral (menu en celular) --- */
+.cajon-fondo {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  opacity: 0;
+  pointer-events: none;
+  transition: var(--transicion);
+  z-index: 60;
+}
+.cajon-fondo.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+.cajon {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(86vw, 380px);
+  background: var(--color-fondo);
+  border-left: 2px solid var(--color-acento);
+  z-index: 70;
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  padding: 1.6rem 1.4rem;
+  overflow-y: auto;
+}
+.cajon.abierto {
+  transform: translateX(0);
+}
+.cajon-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1.2rem;
+  margin-bottom: 1.2rem;
+  border-bottom: 1px solid var(--color-borde);
+}
+.cajon a.enlace {
+  display: block;
+  padding: 1rem 0.2rem;
+  border-bottom: 1px solid var(--color-borde);
+  color: var(--color-texto-suave);
+  font-family: var(--fuente-etiqueta);
+  letter-spacing: 0.14em;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  transition: var(--transicion);
+  font-weight: 600;
+}
+.cajon a.enlace:hover,
+.cajon a.enlace.activo {
+  color: var(--color-acento);
+  padding-left: 0.6rem;
+}
+.cajon .fila-botones {
+  margin-top: 1.8rem;
+  flex-direction: column;
+}
+.cajon .fila-botones .btn {
+  width: 100%;
+}
+
+/* --- footer --- */
+.footer {
+  background: #050507;
+  padding-top: 4.5rem;
+  border-top: 1px solid var(--color-borde);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  gap: 3.5rem;
+  padding-bottom: 3.5rem;
+}
+.footer h3 {
+  font-size: 1rem;
+  letter-spacing: 0.14em;
+  color: var(--color-acento);
+  margin-bottom: 1.3rem;
+}
+.footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.footer li {
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--color-texto-suave);
+}
+.footer li b {
+  color: var(--color-texto);
+  font-weight: 600;
+  margin-right: 0.3rem;
+}
+.footer li a {
+  color: var(--color-texto-suave);
+}
+.footer li a:hover {
+  color: var(--color-acento);
+}
+.redes {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1.2rem;
+}
+.redes a {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-acento);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--color-acento);
+  font-family: var(--fuente-etiqueta);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  transition: var(--transicion);
+}
+.redes a:hover {
+  background: var(--color-acento);
+  color: var(--color-acento-texto);
+  transform: translateY(-3px);
+}
+.redes svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+/* --- whatsapp flotante y boton de subir --- */
+.btn-whatsapp {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 40;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25d366;
+  display: grid;
+  place-items: center;
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.45),
+    0 0 0 4px rgba(37, 211, 102, 0.15);
+  transition: var(--transicion);
+}
+.btn-whatsapp:hover {
+  transform: translateY(-4px) scale(1.05);
+}
+.btn-whatsapp svg {
+  width: 30px;
+  height: 30px;
+  fill: #fff;
+}
+
+/* req 14: menu en celular */
+@media (max-width: 1320px) {
+  .nav,
+  .acciones-header .btn,
+  .usuario-chip {
+    display: none;
+  }
+  .hamburguesa {
+    display: block;
+  }
+}
+@media (max-width: 920px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 2.5rem;
+  }
+  .redes {
+    justify-content: center;
+  }
+}
+@media (max-width: 760px) {
+  .barra-aviso-extra {
+    display: none;
+  }
+}
+
+/* aviso de fidelidad que ve el cliente al iniciar sesion */
+.aviso-fidelidad {
+  background: linear-gradient(135deg, #1a1608, #3a2d10);
+  border-bottom: 1px solid var(--color-acento);
+  padding: 0.8rem 0;
+  font-size: 0.85rem;
+}
+.aviso-fidelidad .contenedor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}

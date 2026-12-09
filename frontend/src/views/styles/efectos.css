@@ -1,0 +1,235 @@
+/* req 14 animaciones: brillo, aparecer al bajar, barra de progreso y pantalla de carga */
+
+/* ---------- aparecer al bajar la pagina (atributo data-revelar) ---------- */
+[data-revelar] {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--retraso, 0s);
+}
+[data-revelar].visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- brillo que cruza los botones dorados ---------- */
+.btn.primario {
+  overflow: hidden;
+  background: var(--degradado-dorado);
+  border-color: var(--color-acento);
+}
+.btn.primario::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -70%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+.btn.primario:hover::after {
+  animation: brillo 0.9s ease;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+@keyframes brillo {
+  from {
+    left: -70%;
+  }
+  to {
+    left: 140%;
+  }
+}
+
+/* ---------- luz que sigue al mouse dentro de las tarjetas ---------- */
+.corte,
+.tarjeta,
+.inicio-ritual {
+  position: relative;
+}
+.corte::before,
+.tarjeta::before,
+.inicio-ritual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(212, 175, 55, 0.14),
+    transparent 45%
+  );
+}
+.corte:hover::before,
+.tarjeta:hover::before,
+.inicio-ritual:hover::before {
+  opacity: 1;
+}
+
+/* ---------- animacion al seleccionar algo ---------- */
+.opcion-servicio.activo,
+.hora.activo,
+.filtros button.activo,
+.paso.activo,
+.panel-tabs button.activo {
+  animation: seleccion 0.45s ease;
+}
+@keyframes seleccion {
+  0% {
+    transform: scale(0.94);
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.6);
+  }
+  60% {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 10px rgba(212, 175, 55, 0);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ---------- barra de progreso de la pagina ---------- */
+.barra-progreso {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0;
+  background: linear-gradient(90deg, var(--color-bronce), var(--color-acento), #fff);
+  z-index: 10000;
+}
+
+/* ---------- boton para volver arriba ---------- */
+.btn-subir {
+  position: fixed;
+  right: 22px;
+  bottom: 92px;
+  z-index: 40;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: var(--degradado-dorado);
+  color: var(--color-acento-texto);
+  font-size: 1.3rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--sombra-suave);
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  transition: var(--transicion);
+}
+.btn-subir.visible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.btn-subir:hover {
+  transform: translateY(-4px);
+}
+
+/* ---------- cursor de tijera (solo con mouse; en celular no existe) ---------- */
+/* tijera dorada normal y tijera mas clara sobre enlaces y botones. el punto activo es la punta. */
+html {
+  cursor:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 48 48'%3E%3Cg transform='rotate(225 24 24)' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg stroke='%23000' stroke-width='7'%3E%3Ccircle cx='12' cy='34' r='6'/%3E%3Ccircle cx='12' cy='14' r='6'/%3E%3Cpath d='M17 17l24 18M17 31L41 13'/%3E%3C/g%3E%3Cg stroke='%23d4af37' stroke-width='3.5'%3E%3Ccircle cx='12' cy='34' r='6'/%3E%3Ccircle cx='12' cy='14' r='6'/%3E%3Cpath d='M17 17l24 18M17 31L41 13'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")
+      8 8,
+    auto;
+}
+a,
+button,
+label,
+select,
+summary,
+[role="button"] {
+  cursor:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 48 48'%3E%3Cg transform='rotate(225 24 24)' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg stroke='%23000' stroke-width='7'%3E%3Ccircle cx='12' cy='34' r='6'/%3E%3Ccircle cx='12' cy='14' r='6'/%3E%3Cpath d='M17 17l24 18M17 31L41 13'/%3E%3C/g%3E%3Cg stroke='%23fff0b8' stroke-width='3.5'%3E%3Ccircle cx='12' cy='34' r='6'/%3E%3Ccircle cx='12' cy='14' r='6'/%3E%3Cpath d='M17 17l24 18M17 31L41 13'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")
+      8 8,
+    pointer;
+}
+input,
+textarea {
+  cursor: text;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* ---------- pantalla de carga (tijeras que se mueven) ---------- */
+.precarga {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #050505;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  transition:
+    opacity 0.6s ease,
+    visibility 0.6s ease;
+}
+.precarga.sale {
+  opacity: 0;
+  visibility: hidden;
+}
+.precarga svg {
+  width: 64px;
+  height: 64px;
+  stroke: var(--color-acento);
+  animation: tijeras 1s infinite alternate ease-in-out;
+}
+.precarga p {
+  margin: 0;
+  font-family: var(--fuente-titulo);
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--color-acento);
+}
+@keyframes tijeras {
+  from {
+    transform: rotate(-20deg) scale(0.95);
+  }
+  to {
+    transform: rotate(20deg) scale(1.1);
+  }
+}
+
+@keyframes flotar {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+@keyframes marquesina {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- si el usuario prefiere menos movimiento: todo se ve quieto ---------- */
+@media (prefers-reduced-motion: reduce) {
+  [data-revelar] {
+    opacity: 1;
+    transform: none;
+  }
+  .precarga {
+    display: none;
+  }
+}
