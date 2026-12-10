@@ -1,6 +1,6 @@
 //req 3 get publico del contenido y put solo para el dueño
 import { Body, Controller, Get, Put } from '@nestjs/common';
-import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiBody, ApiTags } from '@nestjs/swagger';
 import { Publico, Roles } from '../comun/roles.decorator.js';
 import { ContenidoService } from './contenido.service.js';
 
@@ -23,6 +23,7 @@ export class ContenidoController {
   }
 
   @Roles('dueno')
+  @ApiBody({ schema: { type: 'object', additionalProperties: { type: 'string' }, example: { nombre_negocio: 'Carlitos Barbería', telefono: '78925504' } } })
   @Put()
   guardar(@Body() valores: Record<string, string>) {
     return this.contenidoService.guardar(valores);

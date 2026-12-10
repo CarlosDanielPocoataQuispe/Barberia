@@ -4,7 +4,6 @@ import { esCorreo, fuerzaPassword } from "../../controllers/validaciones";
 import { pedirCodigo, cambiarConCodigo } from "../../models/authModel";
 import { mensajeError } from "../../api/cliente";
 import BarraFuerza from "./BarraFuerza";
-import AvisoPendiente from "./AvisoPendiente";
 
 export default function FormRecuperar({ irA }) {
   const [paso, setPaso] = useState(1);
@@ -50,7 +49,7 @@ export default function FormRecuperar({ irA }) {
       {paso === 1 ? (
         <>
           <p>
-            Escribe el correo de tu cuenta y se generará un código de 6 dígitos. Si no tienes internet o no
+            Escribe el correo de tu cuenta y te enviaremos un código de 6 dígitos. Si no tienes internet o no
             recibes el código, pide una contraseña temporal en la barbería.
           </p>
           <div className="campo">
@@ -63,10 +62,10 @@ export default function FormRecuperar({ irA }) {
         </>
       ) : (
         <>
+          <p>Te enviamos un código a <b>{correo}</b>. Revisa también la carpeta de spam; vence en 10 minutos.</p>
           {codigoPruebas && (
             <div className="aviso info">
-              Modo pruebas: tu código es <b>{codigoPruebas}</b>.{" "}
-              <AvisoPendiente texto="el envío por correo o sms pondrá después" />
+              Modo pruebas: tu código es <b>{codigoPruebas}</b>.
             </div>
           )}
           <div className="campo">

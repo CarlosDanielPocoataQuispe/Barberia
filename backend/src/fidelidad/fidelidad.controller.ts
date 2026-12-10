@@ -1,6 +1,6 @@
 //req 3 rutas de fidelidad: el cliente ve su avance y pide canjes, el dueño administra
 import { BadRequestException, Body, Controller, Delete, Get, Param, Patch, Post, Put, Query } from '@nestjs/common';
-import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiTags, ApiQuery } from '@nestjs/swagger';
 import { Publico, Roles, UsuarioActual } from '../comun/roles.decorator.js';
 import { FidelidadService } from './fidelidad.service.js';
 import { AjusteDto, CanjeDto, RechazoDto, ReglasDto, TextoDto } from './dto/fidelidad.dto.js';
@@ -64,6 +64,7 @@ export class FidelidadController {
   // get /fidelidad/canjes?estado=solicitado
   @Roles('dueno')
   @Get('canjes')
+  @ApiQuery({ name: 'estado', required: false, description: 'Estado: solicitado, aprobado, rechazado o cancelado', example: 'solicitado' })
   canjes(@Query('estado') estado: string) {
     return this.fidelidadService.canjes(estado);
   }

@@ -8,6 +8,7 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { existsSync } from 'fs';
 import { join } from 'path';
 import { AppModule } from './app.module.js';
+import { completarDocumento } from './comun/swagger.js';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
@@ -32,11 +33,11 @@ async function bootstrap() {
   try {
     const configuracion = new DocumentBuilder()
       .setTitle('API de la barberia')
-      .setDescription('Sistema de gestion de barberia (nestjs + typeorm + postgresql)')
+      .setDescription('Sistema de gestion de barberia. Las rutas con candado necesitan token: inicia sesion en POST /auth/login y pega el token con el boton Authorize.')
       .setVersion('1.0')
       .addBearerAuth()
       .build();
-    SwaggerModule.setup('docs', app, SwaggerModule.createDocument(app, configuracion));
+    SwaggerModule.setup('docs', app, completarDocumento(SwaggerModule.createDocument(app, configuracion)));
   } catch (error) {
     console.error('req 15 no se pudo preparar swagger', error);
   }

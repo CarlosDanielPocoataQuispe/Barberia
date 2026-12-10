@@ -1,6 +1,6 @@
 //req 3 rutas de clientes (solo dueño)
 import { Body, Controller, Get, Param, Patch, Post, Query } from '@nestjs/common';
-import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiTags, ApiQuery } from '@nestjs/swagger';
 import { Roles } from '../comun/roles.decorator.js';
 import { ClientesService } from './clientes.service.js';
 import { CreateClienteDto } from './dto/create-cliente.dto.js';
@@ -15,6 +15,7 @@ export class ClientesController {
 
   // get /clientes?q=texto
   @Get()
+  @ApiQuery({ name: 'q', required: false, description: 'Texto a buscar: nombre o celular', example: 'Carlos' })
   buscar(@Query('q') q: string) {
     return this.clientesService.buscar(q);
   }

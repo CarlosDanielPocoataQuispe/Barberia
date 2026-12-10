@@ -1,6 +1,6 @@
 //req 3 rutas de horarios: lectura publica, cambios solo del dueño
 import { Body, Controller, Delete, Get, Param, Post, Put, Query } from '@nestjs/common';
-import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiTags, ApiQuery } from '@nestjs/swagger';
 import { Publico, Roles } from '../comun/roles.decorator.js';
 import { HorariosService } from './horarios.service.js';
 import { CreateBloqueoDto, GuardarHorariosDto } from './dto/horarios.dto.js';
@@ -33,6 +33,8 @@ export class HorariosController {
   // get /horarios/disponibles?fecha=2026-11-25&ignorar=5
   @Publico()
   @Get('disponibles')
+  @ApiQuery({ name: 'fecha', required: false, description: 'Dia a consultar (AAAA-MM-DD)', example: '2026-12-15' })
+  @ApiQuery({ name: 'ignorar', required: false, description: 'Id de una reserva a ignorar (al editarla)' })
   disponibles(@Query('fecha') fecha: string, @Query('ignorar') ignorar: string) {
     return this.horariosService.horasDelDia(fecha, Number(ignorar ?? 0));
   }

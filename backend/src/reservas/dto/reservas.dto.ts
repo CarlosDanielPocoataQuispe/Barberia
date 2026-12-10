@@ -1,5 +1,5 @@
 //req 6 validaciones de reservas
-import { OmitType, PartialType } from '@nestjs/mapped-types';
+import { OmitType, PartialType } from '@nestjs/swagger';
 import { IsIn, IsInt, IsOptional, IsString, Length, Matches, MaxLength } from 'class-validator';
 
 export class CreateReservaDto {

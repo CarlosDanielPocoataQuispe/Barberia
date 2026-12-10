@@ -1,6 +1,6 @@
 //req 3 rutas de pagos y caja
 import { Body, Controller, Get, Param, Patch, Post, Query } from '@nestjs/common';
-import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiTags, ApiQuery } from '@nestjs/swagger';
 import { Roles, UsuarioActual } from '../comun/roles.decorator.js';
 import { PagosService } from './pagos.service.js';
 import { AvisarPagoDto, CerrarCajaDto, CobrarDto } from './dto/pagos.dto.js';
@@ -46,6 +46,7 @@ export class PagosController {
   // get /pagos/caja?fecha=2026-11-25
   @Roles('dueno')
   @Get('caja')
+  @ApiQuery({ name: 'fecha', required: false, description: 'Dia de la caja (AAAA-MM-DD). Si no se envia es hoy', example: '2026-12-09' })
   caja(@Query('fecha') fecha: string) {
     return this.pagosService.caja(fecha);
   }

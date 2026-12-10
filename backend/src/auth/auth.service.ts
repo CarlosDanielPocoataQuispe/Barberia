@@ -9,6 +9,7 @@ import { BitacoraService } from '../bitacora/bitacora.service.js';
 import { CaptchaService } from './captcha.service.js';
 import { LoginDto, RegistroDto, RecuperarDto, RestablecerDto, CambiarContrasenaDto } from './dto/auth.dto.js';
 import { BLOQUEO_INTENTOS, BLOQUEO_MINUTOS, MOSTRAR_CODIGO } from '../comun/configuracion.js';
+import { enviarCodigo } from '../comun/correo.js';
 import { fuerzaPassword } from '../comun/utilidades.js';
 
 @Injectable()
@@ -149,9 +150,13 @@ export class AuthService {
   //req 12 recuperar contrasena: paso 1, se crea un codigo de 6 digitos
   async recuperar(dto: RecuperarDto, peticion: any) {
     const correo = dto.correo.trim().toLowerCase();
-    const mensaje = 'si el correo existe se genero un codigo de 6 digitos que vence en 10 minutos';
+    const mensaje = 'si el correo existe te enviamos un codigo de 6 digitos que vence en 10 minutos. revisa tambien la carpeta de spam';
     const usuario = await this.usuarios.findOneBy({ correo });
-    if (!usuario) return { mensaje };
+    if (!usuario || !usuario.activo) return { mensaje };
+
+    //req 12 maximo 3 codigos vigentes por correo (evita llenar la bandeja de alguien)
+    const [vigentes] = await this.ds.query('SELECT COUNT(*) AS total FROM recuperaciones WHERE correo = ? AND vence_en > LOCALTIMESTAMP(0)', [correo]);
+    if (vigentes.total >= 3) return { mensaje };
 
     const codigo = String(Math.floor(100000 + Math.random() * 900000));
     const hash = await bcrypt.hash(codigo, 8);
@@ -160,7 +165,8 @@ export class AuthService {
       hash,
     ]);
     await this.bitacora.registrar(correo, 'recuperacion', peticion);
-    //req 12 aqui iria el envio por correo o sms (pondra despues). en pruebas se devuelve el codigo
+    //req 12 el codigo se envia por correo. solo en pruebas (MOSTRAR_CODIGO=si) tambien se devuelve en la respuesta
+    await enviarCodigo(correo, usuario.nombre, codigo);
     return MOSTRAR_CODIGO ? { mensaje, codigo } : { mensaje };
   }
 
@@ -168,11 +174,14 @@ export class AuthService {
   async restablecer(dto: RestablecerDto, peticion: any) {
     const correo = dto.correo.trim().toLowerCase();
     this.revisarContrasena(dto.contrasena);
+    //req 12 el codigo se puede intentar 5 veces: despues se anula y hay que pedir otro
     const [fila] = await this.ds.query(
-      'SELECT id, codigo FROM recuperaciones WHERE correo = ? AND usado = 0 AND vence_en > LOCALTIMESTAMP(0) ORDER BY id DESC LIMIT 1',
+      'SELECT id, codigo FROM recuperaciones WHERE correo = ? AND usado = 0 AND intentos < 5 AND vence_en > LOCALTIMESTAMP(0) ORDER BY id DESC LIMIT 1',
       [correo],
     );
-    if (!fila || !(await bcrypt.compare(dto.codigo, fila.codigo))) {
+    if (!fila) throw new BadRequestException('codigo incorrecto o vencido');
+    if (!(await bcrypt.compare(dto.codigo, fila.codigo))) {
+      await this.ds.query('UPDATE recuperaciones SET intentos = intentos + 1 WHERE id = ?', [fila.id]);
       throw new BadRequestException('codigo incorrecto o vencido');
     }
     const hash = await bcrypt.hash(dto.contrasena, 10);

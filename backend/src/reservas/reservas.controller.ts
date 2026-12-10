@@ -1,6 +1,6 @@
 //req 3 rutas de reservas: el cliente maneja las suyas y el dueño todas
 import { Body, Controller, Delete, Get, Param, Patch, Post, Query } from '@nestjs/common';
-import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiTags, ApiQuery } from '@nestjs/swagger';
 import { Roles, UsuarioActual } from '../comun/roles.decorator.js';
 import { ReservasService } from './reservas.service.js';
 import { CreateReservaDto, EstadoReservaDto, PresencialDto, UpdateReservaDto } from './dto/reservas.dto.js';
@@ -47,6 +47,8 @@ export class ReservasController {
   // get /reservas?periodo=hoy&estado=pendiente
   @Roles('dueno')
   @Get()
+  @ApiQuery({ name: 'periodo', required: false, description: 'Filtro de fechas: hoy, semana, mes o proximas', example: 'hoy' })
+  @ApiQuery({ name: 'estado', required: false, description: 'Estado: pendiente, confirmada, atendida, cancelada o no_vino', example: 'pendiente' })
   listar(@Query('periodo') periodo: string, @Query('estado') estado: string) {
     return this.reservasService.listar(periodo, estado);
   }

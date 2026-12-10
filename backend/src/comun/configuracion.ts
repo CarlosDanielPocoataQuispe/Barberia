@@ -20,6 +20,13 @@ export const STORAGE = {
 export const BLOQUEO_INTENTOS = 3;
 export const BLOQUEO_MINUTOS = 2;
 //req 12 si es true la api devuelve el codigo de recuperacion (solo para pruebas, sin correo)
-export const MOSTRAR_CODIGO = process.env.MOSTRAR_CODIGO !== 'no';
+export const MOSTRAR_CODIGO = process.env.MOSTRAR_CODIGO === 'si';
+//req 12 cuenta de gmail que envia los codigos (la clave es una contrasena de aplicacion de 16 letras)
+export const CORREO = {
+  usuario: process.env.CORREO_USUARIO,
+  host: process.env.CORREO_HOST ?? 'smtp.gmail.com',
+  puerto: Number(process.env.CORREO_PUERTO ?? 465),
+  clave: (process.env.CORREO_CLAVE ?? '').replace(/\s/g, ''),
+};
 //req 10 solo para probar con postman: con captcha_pruebas=si se acepta el texto prueba en cualquier captcha
 export const CAPTCHA_PRUEBAS = process.env.CAPTCHA_PRUEBAS === 'si';

@@ -1,7 +1,7 @@
 //req 3 subir fotos (galeria, servicios, promociones, contenido). solo el dueño
 import { BadRequestException, Controller, InternalServerErrorException, Post, Req, UploadedFile, UseInterceptors } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
-import { ApiBearerAuth, ApiConsumes, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiBody, ApiConsumes, ApiTags } from '@nestjs/swagger';
 import multer from 'multer';
 import { mkdir, writeFile } from 'fs/promises';
 import { extname, join } from 'path';
@@ -16,6 +16,7 @@ export class ArchivosController {
   // post /archivos (form-data, campo "archivo")
   @Post()
   @ApiConsumes('multipart/form-data')
+  @ApiBody({ schema: { type: 'object', required: ['archivo'], properties: { archivo: { type: 'string', format: 'binary' } } } })
   @UseInterceptors(
     FileInterceptor('archivo', {
       storage: multer.memoryStorage(),
