@@ -41,7 +41,8 @@ CREATE TABLE recuperaciones (
   correo VARCHAR(120) NOT NULL,
   codigo VARCHAR(100) NOT NULL,
   vence_en TIMESTAMP NOT NULL,
-  usado SMALLINT NOT NULL DEFAULT 0
+  usado SMALLINT NOT NULL DEFAULT 0,
+  intentos INT NOT NULL DEFAULT 0
 );
 
 -- req 3 categorias y servicios (eliminado = eliminacion logica)
