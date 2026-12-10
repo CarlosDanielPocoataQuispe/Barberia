@@ -1,9 +1,8 @@
-//req 5 estado del sistema para el programador: frontend, backend, base de datos y lo que se pondra despues
+//req 5 estado del sistema para el programador: frontend, backend y base de datos
 import { useDatos } from "../../controllers/useDatos";
 import { useAccion } from "../../controllers/useAccion";
 import { URL_API } from "../../api/cliente";
 import { probarBackend, leerEstadoSistema, descargarRespaldo } from "../../models/sistemaModel";
-import AvisoPendiente from "../components/AvisoPendiente";
 import Mensaje from "../components/Mensaje";
 
 export default function TabEstado() {
@@ -41,7 +40,7 @@ export default function TabEstado() {
           </p>
         </div>
         <div className="tarjeta">
-          <h3>Base de datos (MySQL)</h3>
+          <h3>Base de datos</h3>
           {sistema ? (
             <p>
               <span className={`punto-estado ${sistema.base_datos === "conectada" ? "abierto" : ""}`} />{" "}
@@ -58,20 +57,6 @@ export default function TabEstado() {
                   <br />
                 </span>
               ))}
-          </p>
-        </div>
-        <div className="tarjeta">
-          <h3>Pendiente</h3>
-          <p className="estado-detalle">
-            Envío del código por correo o SMS <AvisoPendiente />
-            <br />
-            Restaurar un respaldo <AvisoPendiente />
-            <br />
-            Docker <AvisoPendiente />
-            <br />
-            Kubernetes <AvisoPendiente />
-            <br />
-            Agente inteligente <AvisoPendiente texto="pondrá después, es opcional" />
           </p>
         </div>
       </div>

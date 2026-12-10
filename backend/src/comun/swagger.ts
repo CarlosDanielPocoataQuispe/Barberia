@@ -117,9 +117,9 @@ const RESUMENES: Record<string, string> = {
   ContenidoController_editable: 'Textos e imagenes del sitio con sus etiquetas para editarlos',
   ContenidoController_guardar: 'Guarda los textos e imagenes del sitio',
   ArchivosController_subir: 'Sube una imagen y devuelve su direccion',
-  ReportesController_estadisticas: 'Datos para el grafico estadistico de ingresos y reservas',
-  ReportesController_pdf: 'Descarga el reporte de ingresos en PDF',
-  ReportesController_csv: 'Descarga el reporte de ingresos en CSV',
+  ReportesController_estadisticas: 'Indicadores y datos de los graficos: ingresos, asistencia y servicios del periodo',
+  ReportesController_pdf: 'Reporte de gestion en PDF: resumen, ingresos, servicios, asistencia, clientes y detalle de cobros',
+  ReportesController_csv: 'Detalle de cobros del periodo en CSV para Excel',
   SistemaController_estado: 'Estado del sistema: base de datos y cantidad de registros',
   SistemaController_respaldo: 'Descarga un respaldo de los datos en JSON',
 };

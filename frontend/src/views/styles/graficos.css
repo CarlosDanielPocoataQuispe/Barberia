@@ -1,0 +1,91 @@
+/* req 8 graficos estadisticos del dueño (columnas y dona) */
+.grafico-columnas {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.grafico-columnas .eje {
+  stroke: var(--color-borde);
+  stroke-width: 1;
+}
+.grafico-columnas .guia {
+  stroke: var(--color-borde);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+.grafico-columnas text {
+  fill: var(--color-texto-suave);
+  font-family: var(--fuente-texto);
+  font-size: 11px;
+}
+.grafico-columnas .columna {
+  fill: var(--color-acento);
+  transition: fill 0.2s;
+}
+.grafico-columnas .columna:hover {
+  fill: var(--color-acento-hover);
+}
+.grafico-columnas .valor {
+  fill: var(--color-texto);
+  font-size: 10px;
+}
+.dona-contenedor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem;
+}
+.dona-contenedor svg {
+  width: 170px;
+  height: 170px;
+  flex: none;
+}
+.dona-contenedor .fondo {
+  stroke: var(--color-superficie-2);
+}
+.dona-centro {
+  fill: var(--color-texto);
+  font-family: var(--fuente-titulo);
+  font-size: 30px;
+}
+.dona-centro-texto {
+  fill: var(--color-texto-suave);
+  font-family: var(--fuente-texto);
+  font-size: 10px;
+}
+.dona-leyenda {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: 0.85rem;
+}
+.dona-leyenda li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.dona-leyenda i {
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+.dona-leyenda b {
+  margin-left: auto;
+  padding-left: 1rem;
+  font-weight: 600;
+}
+.rangos-rapidos {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+.grafico-vacio {
+  color: var(--color-texto-suave);
+  text-align: center;
+  padding: 2rem 0;
+}
