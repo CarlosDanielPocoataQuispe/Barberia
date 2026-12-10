@@ -155,3 +155,22 @@ export function completarDocumento(documento: any) {
   }
   return documento;
 }
+
+//req 15 pagina de la documentacion: en vercel los archivos de swagger no se incluyen en el servidor, por eso se cargan desde internet
+const VERSION_UI = '5.34.1';
+export const PAGINA_DOCS = `<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API de la barberia</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@${VERSION_UI}/swagger-ui.css">
+</head>
+<body>
+<div id="swagger-ui"></div>
+<script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@${VERSION_UI}/swagger-ui-bundle.js"></script>
+<script>
+window.ui = SwaggerUIBundle({ url: '/docs-json', dom_id: '#swagger-ui', persistAuthorization: true, docExpansion: 'none' });
+</script>
+</body>
+</html>`;

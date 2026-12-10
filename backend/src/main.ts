@@ -8,7 +8,7 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { existsSync } from 'fs';
 import { join } from 'path';
 import { AppModule } from './app.module.js';
-import { completarDocumento } from './comun/swagger.js';
+import { completarDocumento, PAGINA_DOCS } from './comun/swagger.js';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
@@ -37,7 +37,8 @@ async function bootstrap() {
       .setVersion('1.0')
       .addBearerAuth()
       .build();
-    SwaggerModule.setup('docs', app, completarDocumento(SwaggerModule.createDocument(app, configuracion)));
+    SwaggerModule.setup('docs', app, completarDocumento(SwaggerModule.createDocument(app, configuracion)), { ui: false });
+    app.getHttpAdapter().get('/docs', (_peticion: any, respuesta: any) => respuesta.type('html').send(PAGINA_DOCS));
   } catch (error) {
     console.error('req 15 no se pudo preparar swagger', error);
   }
