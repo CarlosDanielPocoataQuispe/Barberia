@@ -141,3 +141,33 @@ La base se crea sola con los datos de ejemplo de `sql/barberia.postgres.sql`. La
 | `docker compose down -v` | Apagar y borrar base de datos y fotos (empezar de cero) |
 
 Las variables opcionales estan en `.env.example` (copialo como `.env` si quieres cambiarlas). En Docker el codigo de recuperacion de contraseña se muestra en pantalla (`MOSTRAR_CODIGO=si`) porque es solo para pruebas en tu computadora.
+
+## Kubernetes (req 19)
+Los archivos estan en la carpeta `k8s/` y describen el mismo sistema para un cluster local (Docker Desktop con Kubernetes activado, modo Kubeadm).
+
+| Archivo | Que contiene |
+|---|---|
+| `00-namespace.yaml` | Espacio de nombres `barberia` |
+| `01-configuracion.yaml` | ConfigMap (variables) y Secret (clave de la base y del token) |
+| `02-postgres.yaml` | Disco persistente, PostgreSQL y su servicio interno |
+| `03-backend.yaml` | Backend con 2 copias, disco para las fotos y servicio en el puerto 3001 |
+| `04-frontend.yaml` | Frontend con 2 copias y servicio en el puerto 8080 |
+
+```bash
+docker compose down
+docker build -t barberia-backend:k8s ./backend
+docker build -t barberia-frontend:k8s ./frontend
+kubectl apply -f k8s/00-namespace.yaml
+kubectl create configmap postgres-init --from-file=01-barberia.sql=sql/barberia.postgres.sql -n barberia --dry-run=client -o yaml | kubectl apply -f -
+kubectl apply -f k8s/
+kubectl get pods -n barberia
+```
+
+Cuando todos los pods estan en `Running` el sitio queda en http://localhost:8080 y la API en http://localhost:3001/docs. Si el servicio no se expone en localhost, usar `kubectl port-forward svc/frontend 8080:8080 -n barberia` y `kubectl port-forward svc/backend 3001:3001 -n barberia`.
+
+| Comando | Para que sirve |
+|---|---|
+| `kubectl get all -n barberia` | Ver pods, servicios y deployments |
+| `kubectl logs deployment/backend -n barberia` | Ver los mensajes del backend |
+| `kubectl scale deployment backend --replicas=3 -n barberia` | Cambiar la cantidad de copias |
+| `kubectl delete namespace barberia` | Borrar todo (incluidos los discos) |

@@ -1,0 +1,5 @@
+# req 19 espacio de nombres: agrupa todo el sistema de la barberia dentro del cluster
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: barberia

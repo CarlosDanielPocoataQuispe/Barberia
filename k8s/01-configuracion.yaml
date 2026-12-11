@@ -1,0 +1,30 @@
+# req 19 configuracion no secreta del sistema (variables de entorno del backend)
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: barberia-config
+  namespace: barberia
+data:
+  PORT: "3001"
+  BD_HOST: "postgres"
+  BD_PORT: "5432"
+  BD_NOMBRE: "barberia"
+  BD_USUARIO: "postgres"
+  BD_SSL: "no"
+  FRONTEND_URL: "http://localhost:8080"
+  MOSTRAR_CODIGO: "si"
+  CAPTCHA_PRUEBAS: "no"
+  TZ: "America/La_Paz"
+---
+# req 19 datos secretos (valores de ejemplo solo para esta demostracion en tu computadora)
+apiVersion: v1
+kind: Secret
+metadata:
+  name: barberia-secreto
+  namespace: barberia
+type: Opaque
+stringData:
+  POSTGRES_PASSWORD: "barberia_local"
+  JWT_SECRET: "clave-solo-para-kubernetes-local"
+  CORREO_USUARIO: ""
+  CORREO_CLAVE: ""

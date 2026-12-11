@@ -1,0 +1,105 @@
+# req 19 backend nestjs: 2 copias, disco para las fotos y servicio que lo expone en http://localhost:3001
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: backend-fotos
+  namespace: barberia
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 512Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: barberia
+  labels:
+    app: backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      initContainers:
+        - name: esperar-postgres
+          image: postgres:16
+          imagePullPolicy: IfNotPresent
+          command: ["sh", "-c", "until pg_isready -h postgres -p 5432 -U postgres; do echo esperando a la base de datos; sleep 2; done"]
+      containers:
+        - name: backend
+          image: barberia-backend:k8s
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3001
+          envFrom:
+            - configMapRef:
+                name: barberia-config
+          env:
+            - name: BD_CLAVE
+              valueFrom:
+                secretKeyRef:
+                  name: barberia-secreto
+                  key: POSTGRES_PASSWORD
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: barberia-secreto
+                  key: JWT_SECRET
+            - name: CORREO_USUARIO
+              valueFrom:
+                secretKeyRef:
+                  name: barberia-secreto
+                  key: CORREO_USUARIO
+                  optional: true
+            - name: CORREO_CLAVE
+              valueFrom:
+                secretKeyRef:
+                  name: barberia-secreto
+                  key: CORREO_CLAVE
+                  optional: true
+          volumeMounts:
+            - name: fotos
+              mountPath: /app/uploads
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 3001
+            initialDelaySeconds: 10
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 3001
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          resources:
+            requests:
+              memory: 128Mi
+              cpu: 100m
+            limits:
+              memory: 512Mi
+      volumes:
+        - name: fotos
+          persistentVolumeClaim:
+            claimName: backend-fotos
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+  namespace: barberia
+spec:
+  type: LoadBalancer
+  selector:
+    app: backend
+  ports:
+    - port: 3001
+      targetPort: 3001
