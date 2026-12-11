@@ -1,0 +1,71 @@
+# req 18 levanta todo el sistema con un solo comando: docker compose up --build
+name: barberia
+
+services:
+  # req 18 base de datos postgresql: al primer arranque carga las tablas y los datos de ejemplo desde sql/
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: barberia
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-barberia_local}
+      TZ: America/La_Paz
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql/barberia.postgres.sql:/docker-entrypoint-initdb.d/01-barberia.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d barberia"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # req 18 backend nestjs: espera a que la base este lista y guarda las fotos subidas en un volumen
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PORT: 3001
+      BD_HOST: db
+      BD_PORT: 5432
+      BD_NOMBRE: barberia
+      BD_USUARIO: postgres
+      BD_CLAVE: ${POSTGRES_PASSWORD:-barberia_local}
+      BD_SSL: "no"
+      JWT_SECRET: ${JWT_SECRET:-clave-solo-para-docker-local}
+      FRONTEND_URL: http://localhost:8080
+      MOSTRAR_CODIGO: ${MOSTRAR_CODIGO:-si}
+      CAPTCHA_PRUEBAS: "no"
+      CORREO_USUARIO: ${CORREO_USUARIO:-}
+      CORREO_CLAVE: ${CORREO_CLAVE:-}
+      TZ: America/La_Paz
+    ports:
+      - "3001:3001"
+    volumes:
+      - uploads:/app/uploads
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3001/ > /dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  # req 18 frontend react servido por nginx en http://localhost:8080
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:3001
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+
+volumes:
+  pgdata:
+  uploads:

@@ -262,12 +262,12 @@ CREATE TABLE IF NOT EXISTS captchas (
 -- ============================================================
 -- datos de prueba (pocos pero completos). se pueden editar desde el panel
 -- cuentas: carlos@carlitosbarberia.bo / Carlos#2026 (dueno)
---          programador@sgb.bo / Prog#2026x (programador)
+--          prog@gmail.com / Prog#xd69 (programador)
 --          cliente@demo.bo / Cliente#2026 (cliente)
 -- ============================================================
 INSERT INTO usuarios (id, nombre, celular, correo, contrasena, rol) VALUES
 (1, 'Carlos Daniel Pocoata Quispe', '78925504', 'carlos@carlitosbarberia.bo', '$2b$10$R8jSD4MkP7Cd1Aom6/RX0O0LtZCh278mGrcfQKeUWW67YWi8LAVoC', 'dueno'),
-(2, 'Programador SGB', '70000000', 'programador@sgb.bo', '$2b$10$ugJNXtn9JiaUPIjxRLPnF.mIWtTLDMbCvftigWDAAs2PB.pn1MNgO', 'programador'),
+(2, 'Programador SGB', '70000000', 'prog@gmail.com', '$2b$10$OsmpWXu/ZLhUNxvZ5Ct2kuGi4aJvez5djhVwWoBQ3YIJ18E3/nCXa', 'programador'),
 (3, 'Cliente de Prueba', '71234567', 'cliente@demo.bo', '$2b$10$JBe6mZKRIIJ.pkav7CAZ2.lgheCOWXYvgfuxEg7lmFUhcyaL3k6GK', 'cliente');
 
 INSERT INTO clientes (id, usuario_id, nombre, celular) VALUES

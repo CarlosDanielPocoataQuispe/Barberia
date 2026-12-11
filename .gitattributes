@@ -1,0 +1,6 @@
+# req 18 los archivos que entran a los contenedores (linux) deben terminar las lineas con LF aunque se editen en windows
+*.sql text eol=lf
+*.yml text eol=lf
+*.conf text eol=lf
+Dockerfile text eol=lf
+.dockerignore text eol=lf

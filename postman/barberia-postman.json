@@ -182,7 +182,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"correo\": \"programador@sgb.bo\",\n  \"contrasena\": \"Prog#2026x\",\n  \"captcha_id\": \"{{captcha_id}}\",\n  \"captcha_texto\": \"{{captcha_texto}}\"\n}"
+              "raw": "{\n  \"correo\": \"prog@gmail.com\",\n  \"contrasena\": \"Prog#xd69\",\n  \"captcha_id\": \"{{captcha_id}}\",\n  \"captcha_texto\": \"{{captcha_texto}}\"\n}"
             }
           },
           "event": [

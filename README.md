@@ -35,7 +35,7 @@ proyectoTyoeORM/
 | Rol | Correo | Contraseña |
 |---|---|---|
 | Dueño / barbero | carlos@carlitosbarberia.bo | Carlos#2026 |
-| Programador | programador@sgb.bo | Prog#2026x |
+| Programador | prog@gmail.com | Prog#xd69 |
 | Cliente | cliente@demo.bo | Cliente#2026 |
 
 Las contraseñas están guardadas **encriptadas** (bcrypt) en la tabla `usuarios`.
@@ -119,3 +119,25 @@ Los **textos y fotos** de cada página no están en el código: se editan en el 
 - Backend: proyecto de **Vercel** con raiz `backend/`. Variables: `DATABASE_URL`, `BD_SSL=si`, `JWT_SECRET`, `FRONTEND_URL`, `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, `SUPABASE_BUCKET`, `MOSTRAR_CODIGO`.
 - Frontend: proyecto de **Vercel** con raiz `frontend/`. Variable: `VITE_API_URL` (direccion del backend).
 - Cada `git push` a `main` vuelve a publicar ambos. Los cambios en las tablas se aplican aparte en Supabase.
+
+## Docker (req 18)
+Todo el sistema (base de datos, backend y frontend) se levanta con un solo comando. Solo hace falta tener **Docker Desktop** encendido.
+
+```bash
+docker compose up --build
+```
+
+La primera vez tarda unos minutos porque descarga las imagenes. Cuando termina:
+- Sitio: http://localhost:8080
+- API y documentacion Swagger: http://localhost:3001/docs
+
+La base se crea sola con los datos de ejemplo de `sql/barberia.postgres.sql`. Las fotos que sube el dueño se guardan en un volumen y no se pierden al apagar.
+
+| Comando | Para que sirve |
+|---|---|
+| `docker compose ps` | Ver los 3 servicios y su estado |
+| `docker compose logs -f backend` | Ver los mensajes del backend |
+| `docker compose down` | Apagar (los datos se conservan) |
+| `docker compose down -v` | Apagar y borrar base de datos y fotos (empezar de cero) |
+
+Las variables opcionales estan en `.env.example` (copialo como `.env` si quieres cambiarlas). En Docker el codigo de recuperacion de contraseña se muestra en pantalla (`MOSTRAR_CODIGO=si`) porque es solo para pruebas en tu computadora.
